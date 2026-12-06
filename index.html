@@ -1042,14 +1042,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <input type="number" id="guests" name="guests" min="1" max="200" placeholder="ej. 20">
         </div>
         <div class="form__group" style="display:flex;flex-direction:column;justify-content:flex-end">
-          <label for="edad">Edad media del grupo</label>
-          <select id="edad" name="edad_media" required><option value="">Elige una opción</option><option value="18_19">18–19 años</option><option value="20_29">20–29 años</option><option value="30_39">30–39 años</option><option value="40_49">40–49 años</option><option value="50_59">50–59 años</option><option value="60_mas">60 años o más</option></select>
-        </div>
-        <div class="form__group" style="display:flex;flex-direction:column;justify-content:flex-end">
           <label for="como">¿Cómo nos conociste?</label>
           <select id="como" name="como_conociste" required><option value="">Elige una opción</option><option value="google">Google o Google Maps</option><option value="ia">ChatGPT u otra IA</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="recomendacion">Recomendación de alguien</option><option value="ya_vino">Ya conocía MILES / evento anterior</option><option value="pasando">Pasando por delante</option><option value="partner">Hotel, conserje o partner</option><option value="empresa">Empresa / evento profesional</option><option value="otro">Otro</option></select>
           <input type="text" id="como-otro" name="como_conociste_otro" maxlength="120" placeholder="¿Dónde? (opcional)" style="display:none;margin-top:8px">
         </div>
+        <div class="form__group" style="display:flex;flex-direction:column;justify-content:flex-end">
+          <label for="edad">Edad media del grupo</label>
+          <select id="edad" name="edad_media" required><option value="">Elige una opción</option><option value="18_19">18–19 años</option><option value="20_29">20–29 años</option><option value="30_39">30–39 años</option><option value="40_49">40–49 años</option><option value="50_59">50–59 años</option><option value="60_mas">60 años o más</option><option value="manual">Otro rango (indicar)</option></select>
+        </div>
+        <div class="form__group" style="display:contents"><div id="edad-rango" style="display:none;grid-column:-2 / -1;margin-top:-6px;align-items:center;gap:8px;flex-wrap:nowrap"><span>De</span><input id="edad-min" name="edad_min" type="number" min="18" max="99" inputmode="numeric" style="width:64px;flex:0 0 64px;padding-left:6px;padding-right:6px;text-align:center" placeholder="25" aria-label="De"><span>a</span><input id="edad-max" name="edad_max" type="number" min="18" max="99" inputmode="numeric" style="width:64px;flex:0 0 64px;padding-left:6px;padding-right:6px;text-align:center" placeholder="35" aria-label="a"><span>años</span></div></div>
         <div class="form__group form__group--full">
           <label for="message">Mensaje</label>
           <textarea id="message" name="message" rows="4" placeholder="Cu&eacute;ntanos tu idea..."></textarea>
@@ -1214,7 +1215,7 @@ document.addEventListener("keydown",function(e){
 })();
 </script>
   <script src="/miles-legal.js?v=1790352398" defer></script>
-  <script src="/miles-form.js?v=1796600000" defer></script>
+  <script src="/miles-form.js?v=1796700000" defer></script>
 <script>/* MILES origen visita (Google Ads / UTM / referrer) */(function(){try{var p=new URLSearchParams(location.search),K=['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign'],st=JSON.parse(sessionStorage.getItem('miles_src')||'{}'),nw=false;K.forEach(function(k){if(p.get(k)){st[k]=p.get(k).slice(0,150);nw=true}});if(document.referrer&&!/inconfidencebymiles\.com/.test(document.referrer)&&!st.ref)st.ref=document.referrer.split('/')[2]||'';var LK='miles_src_90';if(/(?:^|; )miles_consent=granted/.test(document.cookie)){var L=JSON.parse(localStorage.getItem(LK)||'null');if(L&&!(Date.now()-L.t<7776e6)){localStorage.removeItem(LK);L=null}if(L&&!nw){K.concat('ref').forEach(function(k){if(!st[k]&&L.s[k])st[k]=L.s[k]})}if(nw||(!L&&(st.gclid||st.gbraid||st.wbraid||st.utm_source)))localStorage.setItem(LK,JSON.stringify({t:Date.now(),s:st}))}else localStorage.removeItem(LK);sessionStorage.setItem('miles_src',JSON.stringify(st))}catch(e){}})();</script>
 <script src="/miles-wa-gate.js?v=2" defer></script>
 </body>

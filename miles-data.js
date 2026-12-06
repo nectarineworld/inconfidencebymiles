@@ -153,7 +153,7 @@ async function loadDemands() {
       formula: row.formula || ((row.admin_notes || '').match(/Fórmula: ([a-z]+)/) || [])[1] || null,
       asientos: ((row.admin_notes || '').match(/Asientos: ([a-z_]+)/) || [])[1] || null,
       tarta: /Tarta: si/.test(row.admin_notes || ''),
-      edad: ((row.admin_notes || '').match(/Edad media: ([0-9a-z_]+)/) || [])[1] || null,
+      edad: ((row.admin_notes || '').match(/Edad media: ([0-9a-z_-]+)/) || [])[1] || null,
       event: row.ocasion || row.tipo_evento || null,
       status: STATUS_SUPA_TO_PROTO[row.status] || 'new',
       raw_status: row.status,

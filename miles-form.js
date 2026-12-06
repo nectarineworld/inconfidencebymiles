@@ -33,8 +33,15 @@
     } catch(e) { return {}; }
   }
 
+  function edadMedia(fd) {
+    var v = (fd.get('edad_media') || '').toString(); if (v !== 'manual') return v || null;
+    var a = parseInt(fd.get('edad_min'), 10), b = parseInt(fd.get('edad_max'), 10);
+    return (a >= 18 && b <= 99 && a <= b) ? a + '-' + b : null;
+  }
+
   function pushToSupabase(form) {
     var fd = new FormData(form);
+    var edad = edadMedia(fd);
     var utm = extractUtm();
     var idioma = getLang(form.getAttribute('name') || 'contact-es');
     var solRef = 'W-' + ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2))).replace(/-/g,'').slice(0,8).toUpperCase();
@@ -57,7 +64,7 @@
       privacy_consent: !!fd.get('privacy_consent'),
       marketing_consent: !!fd.get('marketing_consent'),
       status: 'nueva',
-      admin_notes: 'Formulario de contacto (home ' + idioma.toUpperCase() + ') · Ref web: ' + solRef + ' · tipo: ' + (fd.get('type') || '-') + (fd.get('edad_media') ? ' · Edad media: ' + fd.get('edad_media') : '') + (utm.click ? ' · ' + utm.click : ''),
+      admin_notes: 'Formulario de contacto (home ' + idioma.toUpperCase() + ') · Ref web: ' + solRef + ' · tipo: ' + (fd.get('type') || '-') + (edad ? ' · Edad media: ' + edad : '') + (utm.click ? ' · ' + utm.click : ''),
       user_agent: navigator.userAgent.substring(0, 500),
       utm_source: utm.utm_source,
       utm_medium: utm.utm_medium,
@@ -69,7 +76,7 @@
 
     // Grupo : 10–30 max côté serveur → au-delà, on classe en privatisation totale
     if (payload.tipo === 'grupo' && payload.num_personas > 30) payload.tipo = 'privatizacion_total';
-    if (!payload.nombre || !payload.email || !payload.fecha || !payload.num_personas || !payload.privacy_consent || !payload.como_conociste || !fd.get('edad_media') || !payload.telefono || payload.telefono.replace(/\D/g, '').length < 8) {
+    if (!payload.nombre || !payload.email || !payload.fecha || !payload.num_personas || !payload.privacy_consent || !payload.como_conociste || !edad || !payload.telefono || payload.telefono.replace(/\D/g, '').length < 8) {
       return Promise.resolve({ ok: false, error: 'missing' });
     }
 
@@ -113,5 +120,6 @@
 })();
 
 document.addEventListener('change', function (e) {
+  if (e.target && e.target.id === 'edad') { var r = document.getElementById('edad-rango'); if (r) r.style.display = e.target.value === 'manual' ? 'flex' : 'none'; }
   if (e.target && e.target.id === 'como') { var o = document.getElementById('como-otro'); if (o) o.style.display = e.target.value === 'otro' ? '' : 'none'; }
 });

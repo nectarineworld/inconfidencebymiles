@@ -104,7 +104,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p id="personas-alert" class="form-alert" hidden></p>
       <div class="field" style="margin-top:14px">
         <label for="edad">Average age of the group</label>
-        <select id="edad" required><option value="">Choose an option</option><option value="18_19">18–19 years</option><option value="20_29">20–29 years</option><option value="30_39">30–39 years</option><option value="40_49">40–49 years</option><option value="50_59">50–59 years</option><option value="60_mas">60 or over</option></select>
+        <select id="edad" required><option value="">Choose an option</option><option value="18_19">18–19 years</option><option value="20_29">20–29 years</option><option value="30_39">30–39 years</option><option value="40_49">40–49 years</option><option value="50_59">50–59 years</option><option value="60_mas">60 or over</option><option value="manual">Other range (specify)</option></select>
+        <div id="edad-rango" style="display:none;margin-top:8px;align-items:center;gap:8px;flex-wrap:wrap"><span>From</span><input id="edad-min" type="number" min="18" max="99" inputmode="numeric" style="width:84px;flex:0 0 84px;text-align:center" placeholder="25" aria-label="From"><span>to</span><input id="edad-max" type="number" min="18" max="99" inputmode="numeric" style="width:84px;flex:0 0 84px;text-align:center" placeholder="35" aria-label="to"><span>years</span></div>
       </div>
     </div>
 
@@ -463,7 +464,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     { const S = window.__milesSrc || {}; if (S.gclid) notesArr.push('gclid: ' + S.gclid); else if (S.gbraid) notesArr.push('gbraid: ' + S.gbraid); else if (S.wbraid) notesArr.push('wbraid: ' + S.wbraid); }
     if (state.asientos && !document.getElementById('seat-section').hidden) notesArr.push('Asientos: ' + state.asientos);
     if (document.getElementById('tarta') && document.getElementById('tarta').checked) notesArr.push('Tarta: si');
-    { const ed = document.getElementById('edad').value; if (ed) notesArr.push('Edad media: ' + ed); }
+    { const ed = window.MV.edadVal(); if (ed) notesArr.push('Edad media: ' + ed); }
     if (state.time === 'flex') notesArr.push('Horario: flexible');
     const admin_notes = notesArr.join(' · ');
 
@@ -581,6 +582,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <script src="miles-logo-video.js"></script>
 <script src="miles-legal.js?v=1790352398"></script>
-<script src="/miles-validate.js?v=2"></script>
+<script src="/miles-validate.js?v=3"></script>
 </body>
 </html>

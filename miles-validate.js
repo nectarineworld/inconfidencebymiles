@@ -5,19 +5,19 @@
     es: { date: 'Elige una fecha en el calendario.', time: 'Elige una hora (o «flexible»).', name: 'Escribe tu nombre y apellidos.',
       telEmpty: 'El teléfono es obligatorio: te contactaremos por WhatsApp.', telBad: 'Este número no parece correcto. Para España: 9 cifras (ej. 612 345 678). Para otro país, añade el prefijo (ej. +33…).',
       emailEmpty: 'El email es obligatorio: te enviaremos ahí la respuesta.', emailBad: 'Este email no es válido. Revísalo (ej. nombre@gmail.com).', emailSug: '¿Querías decir', fix: 'Corregir',
-      edad: 'Indica la edad media del grupo.', como: 'Dinos cómo nos conociste (un solo clic).', consent: 'Marca la casilla para aceptar la Política de Privacidad.' },
+      edad: 'Indica la edad media del grupo.', edadR: 'Indica el rango de edad: de 18 a 99 años, el primero menor o igual que el segundo.', como: 'Dinos cómo nos conociste (un solo clic).', consent: 'Marca la casilla para aceptar la Política de Privacidad.' },
     en: { date: 'Choose a date in the calendar.', time: 'Choose a time (or “flexible”).', name: 'Please enter your full name.',
       telEmpty: 'Phone number is required: we will contact you on WhatsApp.', telBad: 'This number does not look right. Spain: 9 digits (e.g. 612 345 678). Other countries: add the country code (e.g. +44…).',
       emailEmpty: 'Email is required: we will send our reply there.', emailBad: 'This email is not valid. Please check it (e.g. name@gmail.com).', emailSug: 'Did you mean', fix: 'Fix it',
-      edad: 'Please select the average age of the group.', como: 'Tell us how you found us (one click).', consent: 'Tick the box to accept the Privacy Policy.' },
+      edad: 'Please select the average age of the group.', edadR: 'Enter the age range: from 18 to 99, the first lower than or equal to the second.', como: 'Tell us how you found us (one click).', consent: 'Tick the box to accept the Privacy Policy.' },
     fr: { date: 'Choisissez une date dans le calendrier.', time: 'Choisissez une heure (ou « flexible »).', name: 'Indiquez vos nom et prénom.',
       telEmpty: 'Le téléphone est obligatoire : nous vous contacterons par WhatsApp.', telBad: 'Ce numéro ne semble pas correct. Espagne : 9 chiffres (ex. 612 345 678). Autre pays : ajoutez l’indicatif (ex. +33…).',
       emailEmpty: 'L’email est obligatoire : nous y enverrons notre réponse.', emailBad: 'Cet email n’est pas valide. Vérifiez-le (ex. nom@gmail.com).', emailSug: 'Vouliez-vous dire', fix: 'Corriger',
-      edad: 'Indiquez la moyenne d’âge du groupe.', como: 'Dites-nous comment vous nous avez connus (un seul clic).', consent: 'Cochez la case pour accepter la Politique de confidentialité.' },
+      edad: 'Indiquez la moyenne d’âge du groupe.', edadR: 'Indiquez la tranche d’âge : de 18 à 99 ans, la première inférieure ou égale à la seconde.', como: 'Dites-nous comment vous nous avez connus (un seul clic).', consent: 'Cochez la case pour accepter la Politique de confidentialité.' },
     ca: { date: 'Tria una data al calendari.', time: 'Tria una hora (o «flexible»).', name: 'Escriu el teu nom i cognoms.',
       telEmpty: 'El telèfon és obligatori: et contactarem per WhatsApp.', telBad: 'Aquest número no sembla correcte. Per a Espanya: 9 xifres (ex. 612 345 678). Per a un altre país, afegeix el prefix (ex. +33…).',
       emailEmpty: 'L’email és obligatori: t’hi enviarem la resposta.', emailBad: 'Aquest email no és vàlid. Revisa’l (ex. nom@gmail.com).', emailSug: 'Volies dir', fix: 'Corregir',
-      edad: 'Indica l’edat mitjana del grup.', como: 'Digues-nos com ens vas conèixer (un sol clic).', consent: 'Marca la casella per acceptar la Política de Privacitat.' }
+      edad: 'Indica l’edat mitjana del grup.', edadR: 'Indica el rang d’edat: de 18 a 99 anys, el primer menor o igual que el segon.', como: 'Digues-nos com ens vas conèixer (un sol clic).', consent: 'Marca la casella per acceptar la Política de Privacitat.' }
   };
   T = T[L] || T.es;
 
@@ -96,7 +96,12 @@
       var pt = $('mv-time-chips'); if (pt) pt.remove();
       return true;
     },
-    edad: function () { var e = $('edad'); if (!e) return true; if (!e.value) return fail(e, T.edad); clear(e); return true; },
+    edadVal: function () { var e = $('edad'); if (!e || !e.value) return null; if (e.value !== 'manual') return e.value;
+      var a = parseInt($('edad-min').value, 10), b = parseInt($('edad-max').value, 10);
+      return (a >= 18 && b <= 99 && a <= b) ? a + '-' + b : null; },
+    edad: function () { var e = $('edad'); if (!e) return true; if (!e.value) return fail(e, T.edad); clear(e);
+      var r = $('edad-rango'); if (e.value === 'manual' && !window.MV.edadVal()) return fail($('edad-min'), T.edadR, r);
+      if (r) clear($('edad-min'), r); return true; },
     // Paso 2: datos de contacto y consentimiento
     contact: function () {
       if (!checkName($('nombre'))) return false;
@@ -116,7 +121,9 @@
     if (t) { t.addEventListener('blur', function () { if (t.value.trim()) checkTel(t, true); }); t.addEventListener('input', function () { clear(t); }); }
     if (n) n.addEventListener('input', function () { clear(n); });
     if (c) c.addEventListener('change', function () { clear(c); });
-    var ed = $('edad'); if (ed) ed.addEventListener('change', function () { clear(ed); });
+    var ed = $('edad'), er = $('edad-rango');
+    if (ed) ed.addEventListener('change', function () { clear(ed); if (er) { er.style.display = ed.value === 'manual' ? 'flex' : 'none'; clear($('edad-min'), er); } });
+    ['edad-min', 'edad-max'].forEach(function (id) { var x = $(id); if (x) x.addEventListener('input', function () { clear($('edad-min'), er); }); });
     var ds = $('date-summary'); if (ds) new MutationObserver(function () { var d = $('mv-date-summary'); if (d) d.remove(); }).observe(ds, { childList: true, characterData: true, subtree: true });
     if (k) k.addEventListener('change', function () { clear(k, k.closest('label')); });
     document.addEventListener('click', function (ev) {
