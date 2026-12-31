@@ -1452,6 +1452,10 @@ a:hover { color: var(--color-gold-light); }
   .footer__bottom { flex-direction: column; gap: var(--space-2); text-align: center; }
 }
 
+@media (min-width: 1025px) {
+  .footer__links:has([data-planes]) { grid-template-columns: repeat(4, 1fr); }
+}
+
 /* --- Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
