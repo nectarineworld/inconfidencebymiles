@@ -136,7 +136,7 @@ def build(k, l):
 for k in SLUG:
     for l in LG: build(k, l)
 
-# enlaces discretos en el pie de las páginas principales
+# enlaces entre las páginas nuevas; ninguna otra página del sitio las enlaza (decisión del propietario)
 for l in LG:
     col = f'''        <div class="footer__col" data-planes>
           <h4>{UI["plans"][l]}</h4>
@@ -144,6 +144,8 @@ for l in LG:
     for f in ["index" if l == "es" else l, "eventos" + sfx(l), "bar-cocteles-eixample" + sfx(l), "privatizar-local-fiesta-barcelona" + sfx(l)] + [SLUG[k] + sfx(l) for k in SLUG]:
         p = R / f"{f}.html"; s = p.read_text()
         s = re.sub(r'(?s)        <div class="footer__col" data-planes>.*?</div>\n', "", s)
+        if f not in [SLUG[k] + sfx(l) for k in SLUG]:
+            p.write_text(s); continue
         i = s.rfind('<div class="footer__col">'); assert i > 0, f
         i = s.rfind("\n", 0, i) + 1
         p.write_text(s[:i] + col + s[i:])
